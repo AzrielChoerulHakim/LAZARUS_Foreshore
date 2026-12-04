@@ -200,12 +200,22 @@
       ],
       "reason": "Show the process instead of selling a generic feature",
       "tradeoff": "Desktop sticky behavior needs browser verification"
+    },
+    {
+      "choice": "Cobalt Current palette with cool-blue reading surface and chartreuse signal",
+      "evidenceIds": [
+        "F1",
+        "F2"
+      ],
+      "reason": "Distinct personal portfolio character and marine instrument legibility; explicitly avoid recurring cream per owner direction",
+      "tradeoff": "Strong chromatic fields require contrast and rendered review"
     }
   ],
   "avoid": [
     "No fake clients or statistics",
     "No repeated cards or decorative serial numbers",
-    "No Halfmile poster layout, red palette or courier graphics"
+    "No Halfmile poster layout, red palette or courier graphics",
+    "Do not default to cream, beige or warm off-white; color must be project-specific."
   ],
   "comparison": {
     "projects": [
@@ -303,7 +313,7 @@
   },
   "qa": {
     "commit": "",
-    "environment": "Not yet inspected",
+    "environment": "Color revision: pending browser inspection",
     "screenshots": [],
     "mobileInspections": [],
     "checks": [],

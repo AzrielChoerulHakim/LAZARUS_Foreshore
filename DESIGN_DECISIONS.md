@@ -21,3 +21,6 @@ Profile Q&A → Method → Work → Feedback. Question/answer hierarchy with rea
 Specification → Bit layout → Case interpretation → Profile → Feedback. Tabular numerals and technical report hierarchy. Technical schema. Jump links and copy action. Tradeoff: Evidence precise but too specialized for general portfolio viewers.
 
 Selected A. Halfmile supplies the principle of scroll-synchronized narrative, not visual assets or copied code. One sticky evidence exchange only.
+
+## Chromatic direction — Cobalt Current
+The owner explicitly rejects cream/beige/off-white as a recurring studio default. Saturated cobalt (#2346BF) for the personal introduction and feedback, cool blue (#DDE8FF) for reading, midnight navy (#101D3D) for marine evidence, and chartreuse (#D6F970) for decision emphasis. This is a Foreshore-specific choice, not a new studio-wide palette. Preserve the existing narrative, copy, responsive layout and interaction. All SVG contour fills and annotations are recolored coherently. Final rendered color review remains required.
