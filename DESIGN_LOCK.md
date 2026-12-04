@@ -1,16 +1,7 @@
-# Foreshore — baseline terkunci
+# Foreshore — baseline terkunci, revisi identitas 2
 
-**Status: LOCKED — 4 Desember 2026.** Instruksi pemilik: pelajari dan kunci versi ini. Jangan ubah konsep, bahasa visual, palet, struktur narasi, tipografi, aset atau mekanisme scroll tanpa instruksi eksplisit pemilik. Perbaikan teknis yang diizinkan juga harus menjaga identitas ini. Lock adalah aturan pengembangan terdokumentasi, bukan branch protection atau pengesahan hasil visual.
+Status LOCKED setelah revisi yang diotorisasi pemilik pada 4 Desember 2026. Baseline sebelumnya: `e10c1fdd56d1c718e7459ed63433a9bdcbbd9f7e`. Entry point index.html.
 
-## Identitas yang dipertahankan
-Portofolio developer; navy-hitam dan cyan; medan partikel Canvas 2D responsif terhadap pointer dan scroll, arsip proyek dengan kontrol langsung.
-Bahasa Indonesia, profil dan proyek ilustratif, kredit foto sumber pada halaman. Tidak ada testimoni klien nyata yang diklaim.
+Catatan pengembang antarmuka operasional: pekerjaan dibaca melalui alur data dan contoh rekaman, bukan slogan teknologi.
 
-## Sumber kanonis
-- Entry point independen: `index.html` (HTML, CSS, JS mandiri).
-- Sumber [galeri Lazarus Dev](https://github.com/AzrielChoerulHakim/lazarusdev/blob/ebe5c4a8f467e56edbaba726e7439512c7a27791/desain/foreshore.html), commit `ebe5c4a8f467e56edbaba726e7439512c7a27791`, blob `87529370d75f398734960f203876908aa0f126bb`.
-- Perubahan transfer saja: link galeri dan pemesanan absolut serta marker release `foreshore-locked-20261204`. Tidak ada redesign atau perubahan perilaku visual.
-- Versi sebelum transfer dipertahankan dalam riwayat Git pada `1e846539e643ff5a93a5354ad6f581bb9438d96f`. Dokumen kontrak, tipografi dan keputusan desain lama merupakan arsip historis, bukan spesifikasi baseline baru.
-
-## QA
-Commit transfer bukan bukti lulus visual. Browser, mobile fisik, pemuatan gambar eksternal, deployment dan aksesibilitas perlu verifikasi terpisah. Jangan menyatakan lulus tanpa bukti.
+Tipografi: IBM Plex Sans / IBM Plex Mono. Palet dan mekanisme visual utama dipertahankan. Perubahan hanya pematangan profil, artefak ilustratif, diksi, hierarki type, serta koreksi teknis yang terkait. Jangan redesign atau mengganti identitas tanpa instruksi eksplisit. Tidak ada klaim klien nyata. Lihat TYPE_SPEC.md dan TONE_OF_VOICE.md untuk keputusan terbaru. Dokumen kontrak lama jika ada merupakan arsip historis. Penguncian bukan branch protection, dan bukan pengesahan QA. Browser, pemuatan foto/font, serta visual QA belum dinyatakan lolos.
