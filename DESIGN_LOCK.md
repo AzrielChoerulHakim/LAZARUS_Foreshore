@@ -1,11 +1,7 @@
-# Foreshore — baseline terkunci, revisi identitas 2
+# Foreshore / Hydrograph — reconstruction r4
 
-Status LOCKED setelah revisi yang diotorisasi pemilik pada 4 Desember 2026. Baseline sebelumnya: `e10c1fdd56d1c718e7459ed63433a9bdcbbd9f7e`. Entry point index.html.
+Owner expressly requested reconstruction from zero, 4 December 2026. Previous baseline `7f3086af03e0796bc296ed38d9164ebab453a7d4` remains in Git. New concept: a fictional frontend/data-visualization portfolio centered on a single implemented maritime-observation instrument, not three unrelated generic projects. Source inspiration: supplied Foreshore index.html (procedural sea field, evidence/verdict and provenance), independently implemented, no third-party template code or media copied.
 
-Catatan pengembang antarmuka operasional: pekerjaan dibaca melalui alur data dan contoh rekaman, bukan slogan teknologi.
+Design thesis: a restrained technical folio, dominant procedural relief field and supporting directly selectable sample graph. All observations and status are explicitly synthetic; no real navigation, client or professional history claims. Palette deep petrol, cool pale paper and chartreuse; IBM Plex Sans / Mono. Photo William Stitt Commons CC0, external delivery pending verification. Content remains available without animation; reduced motion static terrain; mobile terrain placed below hero text, no scroll interception. No horizontal prose.
 
-Tipografi: IBM Plex Sans / IBM Plex Mono. Palet dan mekanisme visual utama dipertahankan. Perubahan hanya pematangan profil, artefak ilustratif, diksi, hierarki type, serta koreksi teknis yang terkait. Jangan redesign atau mengganti identitas tanpa instruksi eksplisit. Tidak ada klaim klien nyata. Lihat TYPE_SPEC.md dan TONE_OF_VOICE.md untuk keputusan terbaru. Dokumen kontrak lama jika ada merupakan arsip historis. Penguncian bukan branch protection, dan bukan pengesahan QA. Browser, pemuatan foto/font, serta visual QA belum dinyatakan lolos.
-
-## Composition r3 — authorized by owner
-Open pipeline trace replaces three rectangular cards. Natural 3:2 photograph, larger balanced portrait, active ledger underline instead of filled button. Particle field retained.
-Fonts, palette, substance and signature motion retained; visual QA pending.
+Status LOCKED following owner-authorized reconstruction. Do not redesign without instruction. QA is not visual approval; seven viewport browser evidence and per-section captures configured, manual/physical-device/zoom/font checks pending. Previous type specimens, contract and voice documentation are historical; this note defines current scope.
