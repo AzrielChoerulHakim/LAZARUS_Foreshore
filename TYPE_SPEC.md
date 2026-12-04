@@ -1,0 +1,2 @@
+# TYPE SPEC
+Same-copy grayscale specimens: [type-specimens.html](type-specimens.html). A restrained sans, B editorial serif, C dense two-column sans. B chosen: distinct personal thesis and clear operational prose. System Georgia/Times New Roman serif for display (400, 3–8rem, .98 line-height, -0.055em); system-ui/Arial sans for reading (1–1.3rem, 1.65 line-height), labels (.78–.9rem). No redistributed fonts or network font dependency. English Latin text. One H1, then H2 and H3. Reflow, contrast, zoom and screenshot sign-off outstanding. No claim of visual approval.

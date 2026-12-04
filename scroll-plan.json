@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Foreshore",
+    "audience": "Portfolio visitors",
+    "readerJobs": [
+      "read-evidence",
+      "understand-process",
+      "explore-portfolio"
+    ],
+    "constraints": "No scroll interception; only desktop large viewport sticky; no fabricated measurements",
+    "baseline": "semantic-document"
+  },
+  "evidence": [
+    {
+      "id": "F2",
+      "claim": "The prior Foreshore concept explores marine observations, three illustrative verdicts and a 256-bit proposed frame.",
+      "source": "Previous main index.html; supplied Foreshore concept",
+      "status": "verified",
+      "tags": [
+        "verified-evidence",
+        "verified-sections",
+        "verified-process"
+      ]
+    }
+  ],
+  "selections": [
+    {
+      "systemId": "sticky-evidence-exchange",
+      "why": "Three design artifacts show how an observation becomes a decision.",
+      "readerBenefit": "Keeps a common visual context while comparing stages.",
+      "implementation": "CSS sticky visual, one requestAnimationFrame scheduled native scroll state; inline duplicates for fallback.",
+      "stateSource": "Ordered data-step articles and their viewport centers.",
+      "sourceBasis": "authorized-implementation-inspected",
+      "sourceDescription": "User-supplied halfmile-landing.html; progress and sticky section code inspected, original implementation here.",
+      "evidenceIds": [
+        "F2"
+      ],
+      "nonTransferable": [
+        "Halfmile typography",
+        "red and cream poster composition",
+        "courier route",
+        "exact animation code"
+      ],
+      "rejectionConsidered": "No continuous numeric interpolation: illustrative source has no validated measurements.",
+      "fallback": {
+        "noJs": "Inline complete figures and prose.",
+        "reducedMotion": "Inline complete figures and prose.",
+        "mobile": "Inline complete figures; no pin."
+      }
+    }
+  ],
+  "noScrollReason": "",
+  "rejected": [
+    {
+      "systemId": "data-linked-scrollytelling",
+      "reason": "No actual measured data; invented animated values would mislead."
+    }
+  ],
+  "qa": {
+    "reviewedCommit": "",
+    "environment": "Not yet tested",
+    "checks": []
+  }
+}
