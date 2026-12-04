@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="description" content="Foreshore — a cinematic concept interface for marine decision intelligence, transparent reasoning, and traceable action." />
+  <title>Foreshore — The Sea. Decoded.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0b;
+      --surface: rgba(18, 18, 20, .65);
+      --text: #f9f9f9;
+      --muted: #9b9da4;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --border: rgba(255,255,255,.065);
+      --side: clamp(20px, 5.1vw, 94px);
+      --header: 80px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header); }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 40; opacity: .085; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"); }
+    body, button { -webkit-tap-highlight-color: transparent; }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; }
+    ::selection { background: var(--cyan); color: var(--bg); }
+    .skip { position: fixed; top: -100px; left: 14px; z-index: 100; padding: 12px; background: var(--cyan); color: #000; }
+    .skip:focus { top: 12px; }
+    .micro { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 10px; line-height: 1.5; letter-spacing: .35em; text-transform: uppercase; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace; }
+    .accent { color: var(--cyan); }
+    .muted { color: var(--muted); }
+    .glass { background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 20px 50px rgba(0,0,0,.34); }
+    .topbar { position: fixed; inset: 0 0 auto; height: var(--header); z-index: 50; background: rgba(10,10,11,.94); border-bottom: 1px solid rgba(255,255,255,.055); backdrop-filter: blur(14px); }
+    .topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 0 var(--side); }
+    .brand { display: inline-flex; align-items: center; gap: 13px; min-width: 180px; }
+    .brand-mark { width: 42px; height: 42px; flex: none; border: 1px solid rgba(56,189,248,.34); display: grid; place-items: center; border-radius: 50%; position: relative; }
+    .brand-mark::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); position: absolute; right: 0; top: 4px; box-shadow: 0 0 12px var(--cyan); }
+    .brand-mark svg { width: 28px; height: 28px; fill: none; stroke: var(--cyan); stroke-width: 1.4; }
+    .brand-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1; letter-spacing: -.07em; }
+    .brand-sub { display: block; margin-top: 5px; font-size: 7px; letter-spacing: .42em; color: #9e9fa6; white-space: nowrap; }
+    .nav-links { display: flex; height: 100%; align-items: stretch; gap: clamp(18px,2vw,42px); }
+    .nav-link { display: inline-flex; align-items: center; position: relative; font-size: 9px; letter-spacing: .24em; font-weight: 800; text-transform: uppercase; color: #92949c; white-space: nowrap; transition: color .25s; }
+    .nav-link::after { content: ''; position: absolute; bottom: 0; height: 2px; left: 0; right: 100%; background: var(--cyan); transition: right .3s cubic-bezier(.22,1,.36,1); }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+    .nav-link:hover::after, .nav-link.active::after { right: 0; }
+    .pill { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: var(--cyan); border: 1px solid var(--cyan); color: #061018; padding: 14px 23px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; transition: transform .24s, box-shadow .24s, background .24s; white-space: nowrap; }
+    .pill:hover { transform: translateY(-2px); box-shadow: 0 0 25px rgba(56,189,248,.36); }
+    .pill svg, .action svg { width: 16px; height: 16px; }
+    .menu-toggle { display: none; background: transparent; border: 1px solid var(--border); padding: 10px 12px; color: var(--text); border-radius: 4px; }
+    .menu-toggle svg { display: block; width: 20px; height: 20px; }
+    .section { position: relative; min-height: 100svh; padding: calc(var(--header) + 75px) var(--side) 95px; overflow: hidden; isolation: isolate; }
+    .section-inner { width: min(100%, 1440px); margin: 0 auto; position: relative; z-index: 2; }
+    .section-num { display: inline-flex; align-items: center; gap: 18px; color: var(--cyan); }
+    .section-num::before { content: ''; display: block; width: 27px; height: 1px; background: var(--cyan); }
+    .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 10px; letter-spacing: .3em; font-weight: 800; text-transform: uppercase; }
+    .eyebrow .beacon { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 15px var(--cyan); animation: beacon 2.8s infinite; }
+    @keyframes beacon { 50% { opacity: .3; box-shadow: 0 0 2px var(--cyan); } }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -.065em; }
+    h2 { font-size: clamp(62px, 8vw, 138px); line-height: .88; font-weight: 700; }
+    .label-line { display: flex; align-items: center; gap: 12px; }
+    .label-line::after { content: ''; width: 60px; height: 1px; background: rgba(255,255,255,.2); }
+    .hero { min-height: 100svh; padding-top: var(--header); display: grid; place-items: center; text-align: center; background: radial-gradient(ellipse at 50% 55%, rgba(8,28,38,.24), transparent 65%); }
+    #ocean-canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg,#0a0a0b 2%, transparent 28%, transparent 70%,rgba(10,10,11,.55) 100%), radial-gradient(ellipse at center, transparent 8%, rgba(10,10,11,.55) 88%); pointer-events: none; }
+    .hero-inner { width: 100%; padding-top: 40px; }
+    .hero-top { justify-content: center; color: var(--cyan); margin-bottom: 34px; }
+    .hero h1 { font-size: clamp(76px, 12.2vw, 190px); line-height: .78; font-weight: 700; margin: 0 auto 36px; text-transform: uppercase; letter-spacing: -.095em; text-wrap: balance; max-width: 1450px; }
+    .hero h1 .glow { display: block; color: var(--cyan); text-shadow: 0 0 65px rgba(56,189,248,.18); }
+    .hero h1 .first { display: block; }
+    .hero-lead { font-size: clamp(16px, 1.6vw, 24px); font-weight: 300; line-height: 1.6; max-width: 690px; margin: 0 auto 32px; color: #c4c8cc; }
+    .hero-lead strong { color: var(--cyan); font-weight: 700; }
+    .hero-actions { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .action { display: inline-flex; align-items: center; justify-content: center; gap: 16px; padding: 20px 42px; min-height: 62px; font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; border: 1px solid transparent; transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .action:hover { transform: translateY(-3px); }
+    .action-primary { background: #f9f9f9; color: #0a0a0b; box-shadow: 0 22px 55px rgba(255,255,255,.12); }
+    .action-primary:hover { box-shadow: 0 26px 65px rgba(255,255,255,.19); }
+    .action-outline { background: rgba(0,0,0,.14); border-color: rgba(255,255,255,.22); color: #f9f9f9; }
+    .action-outline:hover { border-color: var(--cyan); }
+    .hero-telemetry { position: absolute; left: var(--side); right: var(--side); bottom: 33px; display: flex; justify-content: space-between; align-items: end; z-index: 2; gap: 20px; text-align: left; }
+    .hero-telemetry .micro { color: #7e8b93; font-size: 9px; }
+    .hero-telemetry strong { font-family: 'Space Grotesk'; font-size: 13px; color: #cbd6dd; font-weight: 500; }
+    .telemetry-arrow { width: 42px; height: 42px; border: 1px solid rgba(56,189,248,.3); border-radius: 50%; display: grid; place-items: center; color: var(--cyan); animation: float 3s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(6px); } }
+    .vertical-progress { position: fixed; right: clamp(13px, 2.4vw, 42px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 20px; align-items: center; z-index: 45; }
+    .progress-dot { border: 0; background: rgba(255,255,255,.23); width: 6px; height: 6px; border-radius: 6px; padding: 0; transition: height .3s, background .3s, box-shadow .3s; }
+    .progress-dot.active { height: 32px; background: var(--cyan); box-shadow: 0 0 17px rgba(56,189,248,.65); }
+    .problem { background: radial-gradient(ellipse at 70% 45%, rgba(56,189,248,.036), transparent 55%), #0a0a0b; }
+    .problem-head { display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; gap: clamp(30px, 5vw, 100px); }
+    .problem-head h2 { margin: 32px 0 0; }
+    .problem-narrative { padding-bottom: 9px; }
+    .problem-narrative p { color: #c0c4ca; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.7; font-weight: 300; margin: 0 0 27px; }
+    .problem-narrative .micro { color: var(--cyan); }
+    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; margin-top: clamp(55px,7vw,115px); }
+    .stat { min-height: 253px; padding: 26px 26px 23px; border-left: 7px solid var(--cyan); display: flex; flex-direction: column; justify-content: space-between; transition: transform .28s, background .28s; }
+    .stat:hover { transform: translateY(-6px); background: rgba(25,28,31,.82); }
+    .stat.danger { border-left-color: var(--red); }
+    .stat.neutral { border-left-color: #515862; }
+    .stat .top { color: #9aa3ae; display: flex; justify-content: space-between; }
+    .stat .val { font-family: 'Space Grotesk'; font-size: clamp(57px, 5.3vw, 92px); line-height: 1; font-weight: 700; letter-spacing: -.09em; }
+    .stat .val span { font-size: .28em; letter-spacing: -.04em; color: var(--cyan); margin-left: 4px; }
+    .stat .description { margin-top: 12px; font-size: 10px; line-height: 1.7; color: #90949b; }
+    .section-footerline { margin-top: 25px; display: flex; gap: 15px; justify-content: space-between; color: #646970; font-size: 10px; letter-spacing: .1em; }
+    .solution-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 55px; }
+    .solution h2 { margin: 24px 0 0; }
+    .solution-intro { max-width: 370px; font-size: 16px; line-height: 1.85; color: #aeb2b9; }
+    .verdict-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .verdict-card { text-align: left; color: inherit; width: 100%; position: relative; min-height: 370px; border-radius: 2px; padding: 32px; border-top: 8px solid var(--status); background: var(--surface); border-left: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); transition: transform .35s, box-shadow .35s, background .35s; display: flex; flex-direction: column; }
+    .verdict-card:hover, .verdict-card[aria-pressed='true'] { transform: translateY(-7px); box-shadow: 0 22px 55px rgba(0,0,0,.4), 0 0 45px color-mix(in srgb, var(--status) 14%, transparent); background: rgba(23,24,26,.83); }
+    .verdict-card .card-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .status-name { font-family: 'Space Grotesk'; font-weight: 700; font-size: clamp(26px, 2.6vw, 42px); line-height: 1; color: var(--status); letter-spacing: -.06em; }
+    .verdict-card .card-ico { width: 46px; height: 46px; border: 1px solid color-mix(in srgb, var(--status) 25%, transparent); color: var(--status); border-radius: 50%; display: grid; place-items: center; flex: none; }
+    .verdict-card .card-ico svg { width: 23px; height: 23px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+    .verdict-card h3 { margin: auto 0 22px; font-size: clamp(27px,2.8vw,41px); letter-spacing: -.07em; line-height: 1.05; }
+    .verdict-card p { font-style: italic; font-weight: 300; font-size: 15px; line-height: 1.8; color: #b4b7bf; margin: 0; max-width: 310px; }
+    .card-select { display: flex; justify-content: space-between; align-items: center; color: #92979d; margin-top: 30px; font-size: 9px; }
+    .verdict-detail { margin-top: 18px; padding: 23px 28px; display: grid; grid-template-columns: 210px 1fr auto; align-items: center; gap: 25px; min-height: 102px; }
+    .verdict-detail .detail-label { color: var(--cyan); }
+    .verdict-detail p { margin: 0; line-height: 1.65; font-size: 13px; color: #b8bcc3; }
+    .verdict-detail .detail-tag { color: #8e939a; border: 1px solid var(--border); padding: 10px 12px; white-space: nowrap; }
+    .pipeline { background: linear-gradient(180deg, #0a0a0b, #101013 50%, #0a0a0b); }
+    .pipeline h2 { margin: 23px 0 15px; }
+    .pipeline-lead { max-width: 650px; font-size: 17px; line-height: 1.8; color: #aeb5bb; margin-bottom: 51px; }
+    .pipeline-track { display: grid; grid-template-columns: repeat(8, minmax(140px, 1fr)); gap: 10px; position: relative; }
+    .pipeline-track::before { content: ''; position: absolute; z-index: -1; top: 73px; left: 0; right: 0; height: 1px; background: rgba(56,189,248,.22); }
+    .module { min-height: 181px; padding: 20px 15px; border-radius: 2px; transition: border-color .3s, transform .3s; }
+    .module:hover { transform: translateY(-6px); border-color: rgba(56,189,248,.35); }
+    .module-icon { color: var(--cyan); font-family: 'Space Grotesk'; font-size: 35px; line-height: 1; height: 52px; }
+    .module-step { color: #7d858e; font-size: 8px; letter-spacing: .25em; margin: 8px 0 11px; }
+    .module h3 { font-family: 'Plus Jakarta Sans'; font-size: 12px; letter-spacing: -.02em; margin: 0; font-weight: 800; line-height: 1.5; }
+    .specialists-head { display: flex; gap: 20px; align-items: center; justify-content: space-between; margin: 64px 0 20px; }
+    .specialists-head .micro { color: var(--cyan); }
+    .specialists-head span { color: #858b94; }
+    .specialists { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; }
+    .specialist { padding: 27px 21px 23px; min-height: 207px; }
+    .specialist-icon { font-size: 49px; color: var(--cyan); font-family: 'Space Grotesk'; line-height: 1; margin-bottom: 24px; }
+    .specialist h3 { font-family: 'Plus Jakarta Sans'; font-size: 12px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 10px; }
+    .specialist p { color: #9399a2; line-height: 1.65; font-size: 11px; margin: 0; }
+    .payload { background: radial-gradient(ellipse at 80% 23%, rgba(56,189,248,.065), transparent 55%); }
+    .payload-head { display: grid; grid-template-columns: 1fr .6fr; gap: 50px; align-items: end; }
+    .payload h2 { margin: 30px 0 0; }
+    .payload-head p { font-size: 17px; line-height: 1.8; color: #b0b5bc; padding-bottom: 12px; }
+    .bit-widget { margin-top: 76px; padding: clamp(22px, 3vw, 46px); }
+    .widget-header { display: flex; justify-content: space-between; gap: 15px; align-items: center; margin-bottom: 33px; }
+    .widget-header .micro { color: var(--cyan); }
+    .widget-id { font-size: 10px; color: #89919b; }
+    .bit-bar { height: 48px; display: flex; width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.05); }
+    .bit-segment { height: 100%; display: flex; align-items: center; justify-content: center; min-width: 0; border-right: 1px solid rgba(10,10,11,.4); position: relative; }
+    .bit-segment:last-child { border-right: 0; }
+    .bit-segment.tlm { width: 9.375%; background: #344047; }
+    .bit-segment.towc { width: 3.125%; background: #1d4351; }
+    .bit-segment.decision { width: 85.9375%; background: var(--cyan); box-shadow: inset 0 0 18px rgba(255,255,255,.14), 0 0 20px rgba(56,189,248,.4); color: #0a0a0b; font-size: 11px; letter-spacing: .23em; font-weight: 800; text-transform: uppercase; }
+    .bit-segment.rsvd { width: 1.5625%; background: #6b7178; }
+    .bit-legend { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 26px; }
+    .legend-item { border-top: 1px solid var(--border); padding-top: 16px; }
+    .legend-head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+    .legend-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--dot); }
+    .legend-item .micro { font-size: 9px; letter-spacing: .15em; color: #c5cbd2; }
+    .legend-item strong { display: block; font-family: 'Space Grotesk'; font-size: clamp(21px,2.7vw,37px); line-height: 1.05; letter-spacing: -.06em; }
+    .legend-item span { display: block; font-size: 11px; line-height: 1.6; margin-top: 8px; color: #888e97; }
+    .payload-bottom { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; margin-top: 35px; }
+    .payload-note { color: #838994; line-height: 1.65; font-size: 12px; max-width: 660px; }
+    .copy-button { border: 1px solid rgba(56,189,248,.38); background: rgba(56,189,248,.08); color: var(--cyan); display: inline-flex; gap: 10px; align-items: center; padding: 15px 20px; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; font-weight: 800; transition: background .25s; white-space: nowrap; }
+    .copy-button:hover { background: rgba(56,189,248,.16); }
+    .copy-button svg { width: 16px; height: 16px; }
+    .footer { min-height: auto; padding-top: 145px; padding-bottom: 48px; border-top: 1px solid rgba(255,255,255,.04); }
+    .footer-title { font-family: 'Space Grotesk'; font-size: clamp(60px, 10vw, 160px); letter-spacing: -.09em; line-height: .9; margin: 22px 0 100px; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr .8fr 1fr; gap: 45px; padding-bottom: 85px; }
+    .footer-brand p, .footer-meta p { line-height: 1.85; font-size: 11px; color: #8d939b; letter-spacing: .1em; text-transform: uppercase; max-width: 280px; }
+    .footer-brand .brand { margin-bottom: 22px; }
+    .footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+    .footer-links a { font-size: 10px; text-transform: uppercase; letter-spacing: .25em; color: #bec2c7; transition: color .2s; }
+    .footer-links a:hover { color: var(--cyan); }
+    .footer-meta p:last-child { color: var(--cyan); font-size: 11px; text-transform: none; font-style: italic; letter-spacing: .01em; }
+    .footer-end { border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; font-size: 9px; text-transform: uppercase; letter-spacing: .2em; color: #737a82; }
+    [data-reveal] { opacity: 0; transform: translateY(36px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+    [data-reveal].revealed { opacity: 1; transform: translateY(0); }
+    [data-reveal-delay="1"] { transition-delay: .1s; }
+    [data-reveal-delay="2"] { transition-delay: .2s; }
+    @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) { html { scroll-snap-type: y proximity; } .section { scroll-snap-align: start; } }
+    @media (max-width: 1199px) {
+      .nav-links { gap: 17px; }
+      .nav-link { letter-spacing: .12em; }
+      .pipeline-track { overflow-x: auto; grid-template-columns: repeat(8, 148px); padding-bottom: 15px; scrollbar-width: thin; scrollbar-color: var(--cyan) transparent; }
+      .specialists { grid-template-columns: repeat(3,1fr); }
+      .stats { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 900px) {
+      :root { --header: 72px; }
+      .topbar-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: var(--header); background: #111216; border-bottom: 1px solid var(--border); padding: 10px var(--side) 22px; height: auto; flex-direction: column; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-link { padding: 17px 0; font-size: 11px; }
+      .nav-link::after { bottom: 7px; max-width: 70px; }
+      .vertical-progress { display: none; }
+      .section { padding-top: calc(var(--header) + 78px); }
+      .problem-head, .payload-head { grid-template-columns: 1fr; gap: 24px; }
+      .problem-narrative { max-width: 650px; }
+      .solution-head { align-items: start; flex-direction: column; }
+      .verdict-grid { grid-template-columns: 1fr; }
+      .verdict-card { min-height: 275px; }
+      .verdict-card h3 { margin-top: 50px; }
+      .verdict-detail { grid-template-columns: 1fr; gap: 10px; }
+      .verdict-detail .detail-tag { justify-self: start; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 650px) {
+      :root { --side: 21px; }
+      .brand { min-width: 0; }
+      .brand-title { font-size: 20px; }
+      .brand-sub { font-size: 6px; }
+      .hero { padding-bottom: 120px; }
+      .hero-inner { padding-top: 15px; }
+      .hero h1 { font-size: clamp(63px, 14vw, 100px); line-height: .86; letter-spacing: -.09em; margin-bottom: 26px; }
+      .hero-lead { font-size: 16px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .action { min-height: 56px; padding: 15px 23px; }
+      .hero-telemetry { bottom: 20px; }
+      .hero-telemetry > :nth-child(2) { display: none; }
+      .hero-telemetry strong { font-size: 11px; }
+      .section { padding-bottom: 75px; }
+      h2 { font-size: clamp(57px,14vw,92px); }
+      .stats { gap: 10px; margin-top: 45px; }
+      .stat { padding: 18px 14px; min-height: 185px; border-left-width: 4px; }
+      .stat .val { font-size: clamp(46px,12vw,70px); }
+      .stat .micro { font-size: 8px; letter-spacing: .1em; }
+      .stat .description { font-size: 9px; }
+      .section-footerline { flex-direction: column; }
+      .solution-head { margin-bottom: 35px; }
+      .verdict-card { padding: 26px 23px; }
+      .pipeline-track { margin-right: calc(-1 * var(--side)); }
+      .specialists-head { align-items: start; flex-direction: column; }
+      .specialists { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .specialist { min-height: 193px; padding: 22px 15px; }
+      .specialist-icon { margin-bottom: 14px; }
+      .specialist p { font-size: 10px; }
+      .payload h2 { font-size: clamp(55px,13.5vw,80px); }
+      .bit-widget { margin-top: 42px; }
+      .bit-segment.decision { font-size: 9px; letter-spacing: .05em; }
+      .bit-legend { grid-template-columns: repeat(2,1fr); gap: 24px 16px; }
+      .widget-header { flex-direction: column; align-items: flex-start; }
+      .footer { padding-top: 90px; }
+      .footer-title { margin-bottom: 60px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 35px; padding-bottom: 65px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  
+/* Foreshore: marine instrument, evidence ledger, decision record. */
+:root{--bg:#081015;--text:#eef4f1;--cyan:#79d4d5;--green:#8bdbb0;--amber:#f0cc83;--red:#f49a8c;--muted:#a5b3b7;--surface:#101e25;--border:rgba(171,207,211,.22)}
+body{background:var(--bg);overflow-x:clip}body::before{display:none}.topbar{background:#081015f5;backdrop-filter:none}.nav-link{font-size:12px;letter-spacing:.02em;text-transform:none;color:#b3c1c4}.brand-mark::after{display:none}.brand-sub{font-size:8px;letter-spacing:.17em}.pill{border-radius:2px;font-size:11px;letter-spacing:.02em;text-transform:none}
+.section{min-height:auto;padding:clamp(88px,10vw,160px) var(--side);overflow:clip;scroll-snap-align:none}html{scroll-snap-type:none}.section-num{font-size:12px;letter-spacing:.1em;gap:12px}.section-num::before{width:18px}h2{font-size:clamp(44px,7.2vw,112px);line-height:.98;font-weight:500;overflow-wrap:break-word}.micro{letter-spacing:.12em}[data-reveal],[data-reveal].revealed{opacity:1;transform:none;transition:none}
+.hero{min-height:100svh;padding-top:calc(var(--header) + 55px);padding-bottom:30px;display:flex;align-items:stretch;text-align:left;background:#081015}.hero::before{display:none}.hero-inner{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0;min-height:calc(100svh - var(--header) - 85px)}.hero-copy{position:relative;z-index:3;width:min(64%,740px);padding:42px 0 105px}.hero-top{justify-content:flex-start;letter-spacing:.12em;margin-bottom:26px;line-height:1.7;font-size:11px}.hero h1{font-size:clamp(66px,9.4vw,155px);line-height:.85;letter-spacing:-.08em;text-transform:none;margin:0 0 32px;font-weight:500}.hero h1 .glow{color:var(--cyan);text-shadow:none}.hero-lead{font-size:clamp(16px,1.5vw,21px);line-height:1.65;margin:0 0 30px;max-width:37ch;color:#c0cdd0;font-weight:400}.action-primary{background:var(--cyan);color:#081015;box-shadow:none;border:0;border-radius:2px;font-size:13px;letter-spacing:0;text-transform:none;padding:17px 22px;min-height:52px}.action-primary:hover{box-shadow:none;background:#a4ece9}
+.ocean-field{position:absolute;z-index:0;inset:var(--header) 0 0 40%;overflow:hidden;background:radial-gradient(ellipse at 65% 45%,#1d4951 0,#10242d 32%,#081015 75%)}.ocean-field::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#081015 0%,transparent 38%),linear-gradient(0deg,#081015 0%,transparent 24%);pointer-events:none}#ocean-canvas{z-index:0}.field-mark{position:absolute;inset:14% 13% 20% 16%;display:grid;place-items:center;pointer-events:none}.field-mark i{grid-area:1/1;width:66%;aspect-ratio:1;border:1px solid #79d4d54a;border-radius:50%}.field-mark i:nth-child(2){width:46%;border-style:dashed}.field-mark i:nth-child(3){width:24%}.field-caption{position:absolute;right:var(--side);bottom:88px;z-index:2;text-align:right;font:12px/1.5 'Space Grotesk',sans-serif;color:#d0e4e4}.hero-bottom{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--border);padding:20px 0;font:12px/1.5 'Space Grotesk',sans-serif;color:#a7b9be}.hero-bottom a{text-decoration:underline;text-underline-offset:4px;color:var(--cyan)}
+.problem,.payload{background:#e6ece8;color:#15282e}.problem .accent,.problem .section-num,.payload .accent,.payload .section-num{color:#21676b}.problem .section-num::before,.payload .section-num::before{background:#21676b}.problem-head{align-items:start;gap:6vw;margin:28px 0 64px}.problem-head h2{margin:0}.problem-narrative p{font-size:clamp(17px,1.65vw,22px);line-height:1.6;color:#35494e;font-weight:400;margin:0 0 16px}.evidence-ledger{border-top:2px solid #253c41;border-bottom:1px solid #879b9a}.ledger-heading,.ledger-row{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center;border-bottom:1px solid #a9b9b6;padding:22px 0}.ledger-heading{font:12px 'Space Grotesk',sans-serif;color:#435d60}.ledger-row:last-child{border:0}.ledger-row strong{display:flex;gap:20px;align-items:baseline;font:500 clamp(16px,2.3vw,35px)/1.2 'Space Grotesk',sans-serif;color:#21676b}.ledger-row strong span{color:#15282e}.ledger-row p{margin:0;color:#35494e;font-size:16px;line-height:1.55}
+.solution{background:#0c171d}.solution-head{align-items:end}.solution h2{margin:20px 0 0}.solution-intro,.pipeline-lead,.payload-head p{color:#bac9cb;font-size:17px;line-height:1.65;margin-bottom:0}.decision-console{border:1px solid var(--border);background:#0d1c23}.console-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 24px;border-bottom:1px solid var(--border);font-size:12px;color:#b8c8ca}.verdict-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.verdict-card{min-height:112px;border:0;border-bottom:1px solid var(--border);border-right:1px solid var(--border);border-top:3px solid transparent;padding:22px 24px;gap:9px;border-radius:0;background:transparent;backdrop-filter:none;box-shadow:none}.verdict-card:last-child{border-right:0}.verdict-card:hover,.verdict-card[aria-pressed="true"]{border-top-color:var(--status);transform:none;box-shadow:none;background:#162a33}.verdict-card>span:last-child{font-size:13px;color:#b8c8ca}.status-name{font-size:clamp(25px,3vw,44px);font-weight:500}.verdict-detail{--active-status:var(--green);display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:clamp(24px,4vw,56px);margin:0;align-items:start}.verdict-detail .detail-label{color:var(--active-status)}.decision-main h3{font-size:clamp(30px,4vw,52px);line-height:1.08;font-weight:500;margin:16px 0 20px}.verdict-detail p{font-size:16px;color:#c0cdce;line-height:1.65;max-width:46ch}.decision-trace{margin:0;border-top:1px solid var(--border)}.decision-trace div{display:grid;grid-template-columns:minmax(70px,.4fr) 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.5}.decision-trace dt{color:#9bb1b5}.decision-trace dd{margin:0;color:#e1ece9}.verdict-detail .detail-tag{color:#aec0c3;padding:0;border:0;font-size:11px;grid-column:1/-1}.nojs-note{padding:20px}
+.pipeline{background:#081015}.pipeline-lead{margin:0 0 50px;max-width:60ch}.pipeline-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;overflow:visible;margin:0;border-top:1px solid var(--border);border-left:1px solid var(--border)}.pipeline-track::before{display:none}.glass{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}.module{min-height:116px;padding:22px;border:0;border-bottom:1px solid var(--border);border-right:1px solid var(--border);border-radius:0}.module:hover{transform:none;background:#12232b}.module-step{color:var(--cyan);font-size:11px;letter-spacing:.08em;margin:0 0 14px}.module h3{font-size:16px;font-weight:500}.specialists-head{margin:54px 0 18px}.specialists-head .micro{font-size:12px;letter-spacing:.08em}.specialists{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--border)}.specialist{padding:20px 15px 20px 0;min-height:0;border:0;border-bottom:1px solid var(--border)}.specialist h3{font-size:15px;font-weight:600}.specialist p{font-size:13px;line-height:1.5;color:#a9b9bc}
+.payload-head p{color:#35494e;padding-bottom:0}.payload h2{font-size:clamp(44px,7vw,108px)}.bit-widget{background:#10242c;color:#eef4f1;border:0;border-radius:0;margin-top:50px}.bit-bar{border-radius:0}.bit-segment.decision{color:#081015;box-shadow:none}.bit-segment.towc{background:#286e83}.legend-item span{color:#aebfc3}.widget-id{color:#b5c5c8}.bit-widget .legend-head .micro{font-size:10px;letter-spacing:.03em}.payload-note{color:#35494e;font-size:14px}.payload-note strong{color:#15282e!important}.copy-button{color:#17494e;border-color:#21676b;background:transparent;font-size:12px;letter-spacing:0;text-transform:none}.copy-button:hover{background:#d0ded9}
+.footer{background:#081015;padding-bottom:36px}.footer-title{font-size:clamp(48px,8.6vw,130px);font-weight:500;letter-spacing:-.065em;margin:30px 0 65px;line-height:.96}.footer-grid{padding-bottom:50px}.footer-brand p,.footer-meta p{font-size:14px;letter-spacing:0;text-transform:none;color:#afbec0}.footer-meta p:last-child{font-size:13px;font-style:normal;color:#afbec0}.footer-links a{font-size:13px;text-transform:none;letter-spacing:0}.footer-end{font-size:11px;letter-spacing:.03em;line-height:1.6;color:#a2b2b6}.vertical-progress{display:none}
+@media(max-width:1000px){.specialists{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-copy{width:68%}}
+@media(max-width:900px){.nav-links{background:#10242c}.nav-link{font-size:14px}.hero-copy{width:74%}.problem-head{grid-template-columns:1fr;gap:24px}.solution-head{align-items:start;gap:20px}.payload-head{gap:22px}.hero-bottom{font-size:11px}}
+@media(max-width:650px){:root{--side:20px;--header:66px}.section{padding:76px var(--side)}.hero{display:flex;flex-direction:column;min-height:auto;padding-top:calc(var(--header) + 38px);padding-bottom:0}.hero-inner{min-height:0;display:block;order:0}.hero-copy{width:100%;padding:0 0 24px}.hero h1{font-size:clamp(55px,14.8vw,92px);line-height:.88;margin-bottom:24px}.hero-top{font-size:10px;letter-spacing:.055em;margin-bottom:22px}.hero-lead{font-size:16px;max-width:36ch;margin-bottom:23px}.ocean-field{order:1;position:relative;inset:auto;width:calc(100% + 40px);margin:0 -20px;height:clamp(170px,47vw,280px);display:block}.ocean-field::after{background:linear-gradient(0deg,#081015,transparent 30%),linear-gradient(180deg,#081015,transparent 25%)}.field-mark{inset:5% 15% 12%}.field-mark i{width:auto;height:80%}.field-mark i:nth-child(2){width:auto;height:60%}.field-mark i:nth-child(3){width:auto;height:33%}.field-caption{bottom:10px;right:20px;font-size:10px}.hero-bottom{position:static;flex-direction:column;gap:9px;padding:16px 0 23px}.action-primary{max-width:100%;white-space:normal}h2,.payload h2{font-size:clamp(42px,12vw,68px);line-height:1}.problem-head{margin:22px 0 35px}.problem-narrative p{font-size:16px}.ledger-heading,.ledger-row{grid-template-columns:1fr;gap:8px;padding:17px 0}.ledger-heading{display:none}.ledger-row strong{font-size:23px;gap:13px}.ledger-row p{font-size:14px}.solution-head{margin-bottom:27px}.solution-intro,.pipeline-lead,.payload-head p{font-size:16px}.console-top{padding:14px;flex-wrap:wrap;gap:8px}.console-top .micro{font-size:10px}.verdict-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.verdict-card{padding:12px 7px;min-height:88px;gap:6px}.status-name{font-size:clamp(17px,5vw,27px)}.verdict-card>span:last-child{font-size:10px;line-height:1.4}.verdict-detail{grid-template-columns:1fr;gap:22px;padding:22px 14px}.decision-main h3{margin:12px 0;font-size:31px}.verdict-detail p{font-size:15px}.decision-trace div{font-size:13px}.pipeline-lead{margin-bottom:32px}.pipeline-track{grid-template-columns:repeat(2,minmax(0,1fr))}.module{padding:17px 12px;min-height:95px}.module-step{font-size:10px}.module h3{font-size:14px}.specialists{grid-template-columns:repeat(2,minmax(0,1fr))}.specialists-head{margin-top:40px;gap:8px}.specialist{padding:15px 9px 15px 0}.bit-widget{margin-top:30px;padding:18px 14px}.bit-legend{gap:20px 10px}.bit-bar{height:38px}.bit-segment.decision{font-size:10px;letter-spacing:0}.legend-item strong{font-size:26px}.widget-id{font-size:10px}.payload-bottom{margin-top:20px;gap:14px}.payload-note{margin:0}.footer{padding-top:76px;padding-bottom:24px}.footer-title{margin:24px 0 40px;font-size:clamp(44px,11vw,72px)}.footer-grid{gap:26px;padding-bottom:34px}.footer-end{font-size:10px}}
+@media(max-width:360px){.brand-title{font-size:18px}.brand-mark{width:36px;height:36px}.brand-sub{font-size:7px}.topbar-inner{gap:10px}.verdict-card{padding-inline:5px}}
+@media(prefers-reduced-motion:reduce){.action:hover,.pill:hover{transform:none}}
+</style>
+<noscript><style>.menu-toggle{display:none!important}.nav-links{display:flex!important;position:static!important;flex-wrap:wrap;flex-direction:row!important;height:auto!important;background:transparent!important;padding:0!important}.topbar{position:relative;height:auto}.topbar-inner{flex-wrap:wrap;padding-block:12px}.hero{padding-top:30px}.verdict-card{cursor:default}#copy-schema{display:none}</style></noscript></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#hero" aria-label="Foreshore, back to top">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M4 16c4-9 9-9 13-2s6 8 9-1"/><path d="M4 23c5-7 9-7 14-1 3 3 6 3 8-1"/><path d="M5 8h6M17 8h8"/></svg></span>
+        <span><span class="brand-title">FORESHORE</span><span class="brand-sub">MARINE INTELLIGENCE</span></span>
+      </a>
+      <nav class="nav-links" id="site-nav" aria-label="Primary navigation">
+        <a class="nav-link active" href="#hero">Overview</a>
+        <a class="nav-link" href="#problem">Evidence</a>
+        <a class="nav-link" href="#solution">Verdict</a>
+        <a class="nav-link" href="#pipeline">System</a>
+        <a class="nav-link" href="#payload">Protocol</a>
+      </nav>
+      <a class="pill topbar-cta" href="#payload">Inspect protocol</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+
+  <aside class="vertical-progress" aria-label="Section navigation">
+    <button class="progress-dot active" aria-label="Go to origin" data-target="hero" title="Origin"></button>
+    <button class="progress-dot" aria-label="Go to friction" data-target="problem" title="Friction"></button>
+    <button class="progress-dot" aria-label="Go to verdict" data-target="solution" title="Verdict"></button>
+    <button class="progress-dot" aria-label="Go to system" data-target="pipeline" title="System"></button>
+    <button class="progress-dot" aria-label="Go to protocol" data-target="payload" title="Protocol"></button>
+    <button class="progress-dot" aria-label="Go to footer" data-target="contact" title="Contact"></button>
+  </aside>
+
+  <main id="main">
+    <section class="section hero" id="hero" aria-labelledby="hero-heading" data-lazarus-section="hero">
+<div class="ocean-field"><canvas id="ocean-canvas" aria-hidden="true"></canvas><div class="field-mark" aria-hidden="true"><i></i><i></i><i></i></div><div class="field-caption">Illustrative sea surface · Not a live map</div></div>
+<div class="section-inner hero-inner"><div class="hero-copy"><p class="eyebrow hero-top">Marine decision intelligence · Concept</p><h1 id="hero-heading"><span class="first">The sea.</span><span class="glow">Decoded.</span></h1><p class="hero-lead">A wave forecast tells you what might happen. It does not tell you whether to act. Foreshore explores how marine observations could become decisions with reasons attached.</p><a class="action action-primary" href="#solution">Inspect a sample verdict <span aria-hidden="true">↓</span></a></div><div class="hero-bottom"><span>Observation → Evidence → Verdict</span><a href="#problem">What is missing from a forecast?</a></div></div></section>
+
+    <section class="section problem" id="problem" aria-labelledby="problem-heading" data-lazarus-section="problem"><div class="section-inner"><div class="section-num micro">Evidence</div><div class="problem-head"><h2 id="problem-heading">A signal is<br/>not a <span class="accent">decision.</span></h2><div class="problem-narrative"><p>A sensor can report a swell. A forecast can estimate its direction. Neither, by itself, explains whether a proposed action meets its constraints.</p><p>The missing piece is the reasoning between observation and action.</p></div></div><div class="evidence-ledger"><div class="ledger-heading"><span>Evidence source</span><span>Question it answers</span></div><div class="ledger-row"><strong>01 <span>Ocean state</span></strong><p>What do waves and currents suggest about conditions?</p></div><div class="ledger-row"><strong>02 <span>Position</span></strong><p>Where was the observation made, and how reliable is its location?</p></div><div class="ledger-row"><strong>03 <span>Vessel traffic</span></strong><p>Could nearby movement affect the proposed action?</p></div><div class="ledger-row"><strong>04 <span>Operating constraints</span></strong><p>Which limits must be respected before a verdict is issued?</p></div></div></div></section>
+
+    <section class="section solution" id="solution" aria-labelledby="solution-heading" data-lazarus-section="solution"><div class="section-inner"><div class="section-num micro">Decision logic</div><div class="solution-head"><h2 id="solution-heading">Reason.<br/><span class="accent">Then act.</span></h2><p class="solution-intro">A decision should survive the question “why?” Select an illustrative outcome to inspect the evidence, the rule, and the next step.</p></div><div class="decision-console"><div class="console-top"><span class="micro">Sample decision record</span><span>Simulation · No live data</span></div><div class="verdict-grid" role="group" aria-label="Illustrative decision verdicts"><button type="button" class="verdict-card" style="--status:var(--green)" data-verdict="act" aria-pressed="true"><span class="status-name">Clear</span><span>Evidence agrees</span></button><button type="button" class="verdict-card" style="--status:var(--amber)" data-verdict="hold" aria-pressed="false"><span class="status-name">Caution</span><span>Evidence incomplete</span></button><button type="button" class="verdict-card" style="--status:var(--red)" data-verdict="reject" aria-pressed="false"><span class="status-name">Blocked</span><span>Constraint breached</span></button></div><div class="verdict-detail" id="verdict-detail" aria-live="polite"><div class="decision-main"><span class="detail-label micro" id="detail-name">Clear / sample logic</span><h3 id="decision-title">Required checks agree.</h3><p id="detail-text">The sample inputs agree and no exclusion rule is triggered. A proposed action may be recorded for operator review.</p></div><dl class="decision-trace"><div><dt>Evidence</dt><dd id="trace-evidence">Required inputs present</dd></div><div><dt>Rule</dt><dd id="trace-rule">No exclusion triggered</dd></div><div><dt>Next step</dt><dd id="trace-next">Record recommendation for review</dd></div></dl><span class="detail-tag mono" id="detail-tag">Sample state 1 of 3</span></div><noscript><p class="nojs-note">Caution: an input is missing; request another observation. Blocked: a constraint is breached; record the refusal and review the evidence.</p></noscript></div></div></section>
+
+    <section class="section pipeline" id="pipeline" data-lazarus-section="pipeline" aria-labelledby="pipeline-heading">
+      <div class="section-inner">
+        <div class="section-num micro" data-reveal>Processing sequence</div>
+        <h2 id="pipeline-heading" data-reveal>Follow the<br/><span class="accent">evidence.</span></h2>
+        <p class="pipeline-lead" data-reveal>The proposed architecture separates eight processing steps, so an operator can inspect how an observation becomes a recorded verdict.</p>
+        <div class="pipeline-track" aria-label="Eight-stage illustrative processing pipeline">
+          <article class="module glass" data-reveal><div class="module-step micro">01 / Input</div><h3>Ingest Signals</h3></article>
+          <article class="module glass" data-reveal><div class="module-step micro">02 / Parse</div><h3>Normalize Data</h3></article>
+          <article class="module glass" data-reveal><div class="module-step micro">03 / Fuse</div><h3>Resolve Context</h3></article>
+          <article class="module glass" data-reveal><div class="module-step micro">04 / Model</div><h3>Estimate State</h3></article>
+          <article class="module glass" data-reveal><div class="module-step micro">05 / Verify</div><h3>Check Evidence</h3></article>
+          <article class="module glass" data-reveal><div class="module-step micro">06 / Decide</div><h3>Assign Verdict</h3></article>
+          <article class="module glass" data-reveal><div class="module-step micro">07 / Encode</div><h3>Package Payload</h3></article>
+          <article class="module glass" data-reveal><div class="module-step micro">08 / Record</div><h3>Log Provenance</h3></article>
+        </div>
+        <div class="specialists-head" data-reveal><div class="micro">Specialist perspectives</div><span class="micro">Five checks on the same decision</span></div>
+        <div class="specialists">
+          <article class="specialist glass" data-reveal><h3>Ocean State</h3><p>Wave, current, and environmental indicators.</p></article>
+          <article class="specialist glass" data-reveal><h3>Positioning</h3><p>Geospatial alignment and location confidence.</p></article>
+          <article class="specialist glass" data-reveal><h3>Traffic</h3><p>Vessel movement and proximity constraints.</p></article>
+          <article class="specialist glass" data-reveal><h3>Risk</h3><p>Exclusion rules and uncertainty escalation.</p></article>
+          <article class="specialist glass" data-reveal><h3>Provenance</h3><p>Source lineage, checks, and decision history.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section payload" id="payload" data-lazarus-section="payload" aria-labelledby="payload-heading">
+      <div class="section-inner">
+        <div class="section-num micro" data-reveal>Payload format</div>
+        <div class="payload-head">
+          <h2 id="payload-heading" data-reveal>A decision<br/><span class="accent">in 256 bits.</span></h2>
+          <p data-reveal data-reveal-delay="1">A proposed 256-bit frame separates reference metadata, timing, decision data and reserved space. This allocation is illustrative, not a validated encoding.</p>
+        </div>
+        <div class="bit-widget glass" data-reveal>
+          <div class="widget-header"><div class="micro">Frame layout</div><span class="mono widget-id">FS-DP-01 · Example schema</span></div>
+          <div class="bit-bar" role="img" aria-label="256-bit conceptual frame: 24 bits telemetry, 8 bits time or control, 220 bits decision payload, and 4 bits reserved">
+            <div class="bit-segment tlm" title="Telemetry: 24 bits"></div>
+            <div class="bit-segment towc" title="Time or control: 8 bits"></div>
+            <div class="bit-segment decision" title="Decision payload: 220 bits">220 bits · Decision</div>
+            <div class="bit-segment rsvd" title="Reserved: 4 bits"></div>
+          </div>
+          <div class="bit-legend">
+            <div class="legend-item"><div class="legend-head"><i class="legend-dot" style="--dot:#768992" aria-hidden="true"></i><div class="micro">TLM / Telemetry</div></div><strong>24 <small style="font-size:.4em;color:#8a939d">BITS</small></strong><span>Reference metadata</span></div>
+            <div class="legend-item"><div class="legend-head"><i class="legend-dot" style="--dot:#286e83" aria-hidden="true"></i><div class="micro">TOWC / Control</div></div><strong>08 <small style="font-size:.4em;color:#8a939d">BITS</small></strong><span>Timing and control</span></div>
+            <div class="legend-item"><div class="legend-head"><i class="legend-dot" style="--dot:var(--cyan)" aria-hidden="true"></i><div class="micro">DEC / Decision</div></div><strong style="color:var(--cyan)">220 <small style="font-size:.4em;color:#8a939d">BITS</small></strong><span>Encoded decision data</span></div>
+            <div class="legend-item"><div class="legend-head"><i class="legend-dot" style="--dot:#858a91" aria-hidden="true"></i><div class="micro">RSVD / Reserved</div></div><strong>04 <small style="font-size:.4em;color:#8a939d">BITS</small></strong><span>Reserved for future definition</span></div>
+          </div>
+        </div>
+        <div class="payload-bottom" data-reveal>
+          <p class="payload-note"><strong style="color:#c5c9cf">Design note:</strong> the allocation does not establish that a full rationale fits in 220 bits. It is not a marine communications standard.</p>
+          <button class="copy-button" id="copy-schema" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></svg><span id="copy-label">Copy example schema</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section footer" id="contact" data-lazarus-section="contact">
+    <div class="section-inner">
+      <div class="section-num micro" data-reveal>About this concept</div>
+      <div class="footer-title" data-reveal>Before action,<br/><span class="accent">a reason.</span></div>
+      <div class="footer-grid">
+        <div class="footer-brand" data-reveal>
+          <a class="brand" href="#hero"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M4 16c4-9 9-9 13-2s6 8 9-1"/><path d="M4 23c5-7 9-7 14-1 3 3 6 3 8-1"/><path d="M5 8h6M17 8h8"/></svg></span><span><span class="brand-title">FORESHORE</span><span class="brand-sub">MARINE INTELLIGENCE</span></span></a>
+          <p>A conceptual interface for evidence-led marine decisions.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation" data-reveal data-reveal-delay="1"><div class="micro muted">Explore</div><a href="#problem">The problem</a><a href="#solution">Decision logic</a><a href="#pipeline">Processing engine</a><a href="#payload">Payload schema</a></nav>
+        <div class="footer-meta" data-reveal data-reveal-delay="2"><div class="micro muted">Attribution</div><p>An independent interface concept by Lazarus Dev.</p><p>No operational marine service or client endorsement is implied.</p></div>
+      </div>
+      <div class="footer-end mono"><span>© 2026 FORESHORE / CONCEPT DEMONSTRATION</span><span>NO LIVE MARINE DATA · NOT FOR NAVIGATIONAL USE</span></div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (s, root=document) => root.querySelector(s);
+      const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+      const motionOff = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const nav = $('#site-nav');
+      const menu = $('#menu-toggle');
+      function closeMenu() { nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-label','Open navigation'); }
+      menu.addEventListener('click', () => { const open = !nav.classList.contains('open'); nav.classList.toggle('open',open); menu.setAttribute('aria-expanded',String(open)); menu.setAttribute('aria-label',open?'Close navigation':'Open navigation'); });
+      $$('.nav-link').forEach(a => a.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
+      document.addEventListener('click', e => { if(!e.target.closest('.topbar')) closeMenu(); });
+      $$('.progress-dot').forEach(btn => btn.addEventListener('click', () => document.getElementById(btn.dataset.target)?.scrollIntoView({behavior: motionOff.matches?'instant':'smooth'})));
+
+      const sections = $$('#hero, #problem, #solution, #pipeline, #payload, #contact');
+      let sectionUpdatePending = false;
+      function updateActiveSection() {
+        sectionUpdatePending = false;
+        const threshold = window.innerHeight * .39;
+        let current = sections[0].id;
+        sections.forEach(sec => { if(sec.getBoundingClientRect().top <= threshold) current = sec.id; });
+        $$('.progress-dot').forEach(btn => btn.classList.toggle('active',btn.dataset.target === current));
+        $$('.nav-link').forEach(link => { const active = link.getAttribute('href') === '#'+current; link.classList.toggle('active',active); if(active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); });
+      }
+      function requestSectionUpdate() { if(!sectionUpdatePending){sectionUpdatePending = true; requestAnimationFrame(updateActiveSection);} }
+      window.addEventListener('scroll',requestSectionUpdate,{passive:true});
+      window.addEventListener('resize',requestSectionUpdate,{passive:true});
+      updateActiveSection();
+      if('IntersectionObserver' in window && !motionOff.matches) {
+        const revealObserver = new IntersectionObserver((entries, obs) => { entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add('revealed'); obs.unobserve(entry.target); } }); },{threshold:.09,rootMargin:'0px 0px -30px 0px'});
+        $$('[data-reveal]').forEach(el => revealObserver.observe(el));
+      } else { $$('[data-reveal]').forEach(el => el.classList.add('revealed')); }
+
+      const verdicts = {
+act:{label:'Clear / sample logic',title:'Required checks agree.',text:'The sample inputs agree and no exclusion rule is triggered. A proposed action may be recorded for operator review.',evidence:'Required inputs present',rule:'No exclusion triggered',next:'Record recommendation for review',tag:'Sample state 1 of 3'},
+hold:{label:'Caution / sample logic',title:'One observation is missing.',text:'The illustrative traffic input is unavailable. A verdict cannot be justified until the missing observation is reviewed.',evidence:'Traffic input unavailable',rule:'Required evidence incomplete',next:'Request another observation',tag:'Sample state 2 of 3'},
+reject:{label:'Blocked / sample logic',title:'A constraint is breached.',text:'A sample exclusion rule has been triggered. The proposed action is rejected and the reason is retained in the record.',evidence:'Sample constraint violation',rule:'Exclusion triggered',next:'Record refusal and review evidence',tag:'Sample state 3 of 3'}
+};
+      $$('.verdict-card').forEach(card => card.addEventListener('click',() => {
+        const result = verdicts[card.dataset.verdict];
+        $$('.verdict-card').forEach(c => c.setAttribute('aria-pressed',String(c===card)));
+        $('#detail-name').textContent = result.label;
+        $('#detail-text').textContent = result.text;
+        $('#detail-tag').textContent = result.tag;$('#decision-title').textContent=result.title;$('#trace-evidence').textContent=result.evidence;$('#trace-rule').textContent=result.rule;$('#trace-next').textContent=result.next;$('#verdict-detail').style.setProperty('--active-status',card.style.getPropertyValue('--status'));
+      }));
+      const schema = JSON.stringify({name:'FS-DP-01',type:'conceptual_example',total_bits:256,segments:[{id:'TLM',bits:24,description:'Reference telemetry'},{id:'TOWC',bits:8,description:'Time and control'},{id:'DEC',bits:220,description:'Decision payload'},{id:'RSVD',bits:4,description:'Reserved'}],disclaimer:'Illustrative schema. Not a standard or operational navigation protocol.'},null,2);
+      $('#copy-schema').addEventListener('click', async () => {
+        try {
+          if(navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(schema); }
+          else { const ta=document.createElement('textarea');ta.value=schema;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw new Error('Clipboard unavailable'); }
+          $('#copy-label').textContent='Schema copied';
+        } catch(e) { $('#copy-label').textContent='Copy not available'; }
+        setTimeout(() => $('#copy-label').textContent='Copy example schema',2300);
+      });
+
+      // Lightweight self-contained WebGL marine topography field; no external shader dependency.
+      const canvas = $('#ocean-canvas');
+      const gl = canvas.getContext('webgl',{alpha:true,antialias:false,powerPreference:'low-power',premultipliedAlpha:false});
+      if(!gl) return;
+      const vertex = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+      const fragment = `precision mediump float;
+      uniform vec2 resolution; uniform float time;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
+      float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+      float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+11.3;a*=.5;}return v;}
+      void main(){vec2 uv=gl_FragCoord.xy/resolution;vec2 p=(uv-.5);p.x*=resolution.x/resolution.y;float t=time*.055;
+      float f=fbm(p*3.4+vec2(t*.5,-t*.4));
+      float ridge=abs(fract(f*13.+p.y*2.1)-.5)*2.;
+      float contours=pow(1.-ridge,21.);
+      float wave=sin(p.x*7.+f*9.+t)*sin(p.y*9.-f*4.);
+      float bolts=exp(-70.*abs(p.x-.16*sin(p.y*4.+t*1.8)-.06*sin(p.y*17.-t*4.)))*(.25+.75*noise(p*19.+t));
+      float bloom=exp(-dot(p*vec2(1.3,1.6),p*vec2(1.3,1.6))*4.);
+      float strength=.12*contours+.08*wave*wave+.20*bolts+.12*f*bloom;
+      vec3 col=vec3(.012,.050,.080)+vec3(.13,.63,.87)*max(0.,strength);
+      col+=vec3(.02,.13,.20)*contours*bloom;
+      float vignette=smoothstep(1.05,.16,length(p));col*=.35+.65*vignette;
+      gl_FragColor=vec4(col,.93);
+      }`;
+      function shader(type,src) { const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn('WebGL shader compile failed');gl.deleteShader(s);return null;}return s; }
+      const vs=shader(gl.VERTEX_SHADER,vertex), fs=shader(gl.FRAGMENT_SHADER,fragment);
+      if(!vs||!fs) return;
+      const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS)) return;
+      gl.useProgram(program);
+      const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+      const attr=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
+      const res=gl.getUniformLocation(program,'resolution'),tim=gl.getUniformLocation(program,'time');
+      let width=0,height=0,previous=0;
+      function resizeCanvas(){ const box=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.5);const w=Math.round(box.width*dpr),h=Math.round(box.height*dpr);if(w!==width||h!==height){width=w;height=h;canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);gl.uniform2f(res,w,h);} }
+      resizeCanvas();window.addEventListener('resize',()=>{resizeCanvas();previous=0;},{passive:true});motionOff.addEventListener?.('change',()=>{previous=0;});
+      let start=performance.now(), heroVisible=true;
+      if ('IntersectionObserver' in window) {
+        const canvasObserver=new IntersectionObserver(entries => {heroVisible=entries[0].isIntersecting;},{threshold:0});
+        canvasObserver.observe($('#hero'));
+      }
+      function frame(now){
+        requestAnimationFrame(frame);
+        if(document.hidden||!heroVisible||now-previous<33||(motionOff.matches&&previous!==0)) return;
+        previous=now;resizeCanvas();
+        gl.uniform1f(tim,motionOff.matches?0:(now-start)/1000);
+        gl.drawArrays(gl.TRIANGLES,0,6);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
